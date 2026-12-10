@@ -1,0 +1,1 @@
+var e=`/assets/misal-pav-B1lNxfFT.webp`,t=`/assets/dosa-idli-5VFs9Nk9.webp`,n=`/assets/paneer-masala-D-XAocqe.webp`,r=`/assets/pizza-DevrB0Ld.webp`,i=`/assets/cold-coffee-CauD8900.webp`;export{e as a,t as i,r as n,n as r,i as t};

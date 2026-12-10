@@ -1,0 +1,1 @@
+var e=`/assets/thali-punjabi-g9iyZzjY.webp`;export{e as t};

@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Leaf, Flame, ShieldCheck } from "lucide-react";
-import maharashtrianImg from "@/assets/thali-maharashtrian.jpg";
-import southIndianImg from "@/assets/thali-south-indian.jpg";
-import punjabiImg from "@/assets/thali-punjabi.jpg";
+import maharashtrianImg from "@/assets/thali-maharashtrian.webp";
+import southIndianImg from "@/assets/thali-south-indian.webp";
+import punjabiImg from "@/assets/thali-punjabi.webp";
 
 const THALIS = [
   { src: maharashtrianImg, alt: "Maharashtrian Special Thali" },

@@ -23,8 +23,8 @@ import heroInteriorImg from "@/assets/hero-interior.jpg";
 import eventsImg from "@/assets/events.jpg";
 import coffeeImg from "@/assets/coffee.jpg";
 import signatureImg from "@/assets/signature-dish.jpg";
-import thaliPunjabiImg from "@/assets/thali-punjabi.jpg";
-import thaliSouthImg from "@/assets/thali-south-indian.jpg";
+import thaliPunjabiImg from "@/assets/thali-punjabi.webp";
+import thaliSouthImg from "@/assets/thali-south-indian.webp";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({

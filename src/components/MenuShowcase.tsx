@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import misalPavImg from "@/assets/misal-pav.png";
-import paneerMasalaImg from "@/assets/paneer-masala.png";
-import pizzaImg from "@/assets/pizza.png";
-import coldCoffeeImg from "@/assets/cold-coffee.png";
-import dosaIdliImg from "@/assets/dosa-idli.png";
+import misalPavImg from "@/assets/misal-pav.webp";
+import paneerMasalaImg from "@/assets/paneer-masala.webp";
+import pizzaImg from "@/assets/pizza.webp";
+import coldCoffeeImg from "@/assets/cold-coffee.webp";
+import dosaIdliImg from "@/assets/dosa-idli.webp";
 
 const menuItems = [
   {

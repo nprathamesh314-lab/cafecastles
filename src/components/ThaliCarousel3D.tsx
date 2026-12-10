@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Clock, Plus, Minus, ShoppingBag, Star, Check } from "lucide-react";
 import { useCart } from "@/lib/cartStore";
-import southIndianImg from "@/assets/thali-south-indian.jpg";
-import maharashtrianImg from "@/assets/thali-maharashtrian.jpg";
-import punjabiImg from "@/assets/thali-punjabi.jpg";
+import southIndianImg from "@/assets/thali-south-indian.webp";
+import maharashtrianImg from "@/assets/thali-maharashtrian.webp";
+import punjabiImg from "@/assets/thali-punjabi.webp";
 
 export interface ThaliProduct {
   id: string;

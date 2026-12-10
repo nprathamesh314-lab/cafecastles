@@ -1,0 +1,1 @@
+var e=`/assets/signature-dish-BK7IFJaq.jpg`;export{e as t};

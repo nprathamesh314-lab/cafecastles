@@ -1,0 +1,1 @@
+var e=`/assets/thali-south-indian-fff3dq5R.webp`;export{e as t};

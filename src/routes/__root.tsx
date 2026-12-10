@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import heroInteriorImg from "../assets/hero-interior.jpg";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MenuNavbar } from "../components/MenuNavbar";
 
@@ -85,7 +86,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Every visit begins a beautiful memory. Fine dining, café, celebrations and family evenings.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: heroInteriorImg },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: heroInteriorImg },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

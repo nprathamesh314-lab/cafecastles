@@ -17,8 +17,8 @@ import { PageTransition } from "@/components/PageTransition";
 import { MenuItem, getDishImage } from "@/data/fullMenu";
 import { useMenuData } from "@/lib/menuStore";
 import { useCart } from "@/lib/cartStore";
-import thaliPunjabiImg from "@/assets/thali-punjabi.jpg";
-import thaliMaharashtrianImg from "@/assets/thali-maharashtrian.jpg";
+import thaliPunjabiImg from "@/assets/thali-punjabi.webp";
+import thaliMaharashtrianImg from "@/assets/thali-maharashtrian.webp";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({

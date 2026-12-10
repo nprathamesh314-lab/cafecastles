@@ -1,12 +1,15 @@
 import { useSyncExternalStore } from "react";
 import { FULL_MENU, MenuItem } from "@/data/fullMenu";
+import { supabase } from "@/integrations/supabase/client";
 
 const STORAGE_KEY = "cc_custom_menu_v1";
+const CONFIG_STORAGE_KEY = "cc_order_config_v1";
 
 type MenuMap = Record<string, MenuItem[]>;
 
 let cachedMenu: MenuMap | null = null;
 const listeners = new Set<() => void>();
+let remoteHydrated = false;
 
 function loadMenu(): MenuMap {
   if (cachedMenu) return cachedMenu;
@@ -25,6 +28,58 @@ function loadMenu(): MenuMap {
   return cachedMenu;
 }
 
+async function syncRemoteKey(key: string, value: unknown) {
+  try {
+    await supabase
+      .from("site_config" as never)
+      .upsert({ key, value } as never, { onConflict: "key" } as never);
+  } catch {
+    // Graceful fallback to localStorage if table doesn't exist
+  }
+}
+
+async function hydrateFromSupabase() {
+  if (remoteHydrated || typeof window === "undefined") return;
+  remoteHydrated = true;
+  try {
+    const { data, error } = await supabase
+      .from("site_config" as never)
+      .select("key, value")
+      .in("key", [STORAGE_KEY, CONFIG_STORAGE_KEY]);
+
+    if (error || !Array.isArray(data)) return;
+
+    for (const row of data as Array<{ key: string; value: unknown }>) {
+      if (row.key === STORAGE_KEY && row.value && typeof row.value === "object") {
+        cachedMenu = row.value as MenuMap;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cachedMenu));
+        listeners.forEach((l) => l());
+      }
+      if (row.key === CONFIG_STORAGE_KEY && row.value && typeof row.value === "object") {
+        cachedConfig = { ...DEFAULT_ORDER_CONFIG, ...(row.value as Partial<OrderPageConfig>) };
+        localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(cachedConfig));
+        configListeners.forEach((l) => l());
+      }
+    }
+  } catch {
+    // Ignore if site_config table is not provisioned
+  }
+}
+
+if (typeof window !== "undefined") {
+  void hydrateFromSupabase();
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY) {
+      cachedMenu = null;
+      listeners.forEach((l) => l());
+    }
+    if (e.key === CONFIG_STORAGE_KEY) {
+      cachedConfig = null;
+      configListeners.forEach((l) => l());
+    }
+  });
+}
+
 function saveMenu(next: MenuMap) {
   cachedMenu = next;
   if (typeof window !== "undefined") {
@@ -34,16 +89,8 @@ function saveMenu(next: MenuMap) {
       // Ignore storage quota errors
     }
   }
+  void syncRemoteKey(STORAGE_KEY, next);
   listeners.forEach((l) => l());
-}
-
-if (typeof window !== "undefined") {
-  window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY) {
-      cachedMenu = null;
-      listeners.forEach((l) => l());
-    }
-  });
 }
 
 function subscribe(listener: () => void) {
@@ -89,6 +136,7 @@ export function resetMenuToDefault() {
     localStorage.removeItem(STORAGE_KEY);
   }
   cachedMenu = FULL_MENU;
+  void syncRemoteKey(STORAGE_KEY, FULL_MENU);
   listeners.forEach((l) => l());
 }
 
@@ -103,8 +151,6 @@ export interface OrderPageConfig {
   chefPickPrice: string;
   promoText: string;
 }
-
-const CONFIG_STORAGE_KEY = "cc_order_config_v1";
 
 export const DEFAULT_ORDER_CONFIG: OrderPageConfig = {
   greeting: "GOOD EVENING",
@@ -150,6 +196,7 @@ export function updateOrderConfig(patch: Partial<OrderPageConfig>) {
       // Ignore
     }
   }
+  void syncRemoteKey(CONFIG_STORAGE_KEY, next);
   configListeners.forEach((l) => l());
 }
 

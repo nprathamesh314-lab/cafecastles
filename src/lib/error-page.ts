@@ -1,4 +1,22 @@
-export function renderErrorPage(): string {
+function escapeHtml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+export function renderErrorPage(error?: unknown): string {
+  const detail =
+    error instanceof Error
+      ? error.message
+      : error != null
+        ? String(error)
+        : "";
+  const detailHtml = detail
+    ? `<p style="font-size:12px;color:#991b1b;background:#fef2f2;border:1px solid #fecaca;padding:8px 12px;border-radius:6px;word-break:break-word;">${escapeHtml(detail)}</p>`
+    : "";
+
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -20,6 +38,7 @@ export function renderErrorPage(): string {
     <div class="card">
       <h1>This page didn't load</h1>
       <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      ${detailHtml}
       <div class="actions">
         <button class="primary" onclick="location.reload()">Try again</button>
         <a class="secondary" href="/">Go home</a>

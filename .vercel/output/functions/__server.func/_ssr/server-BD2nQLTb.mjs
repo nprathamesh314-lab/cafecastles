@@ -1163,7 +1163,7 @@ var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
 		import("./router-CeH7VTQo.mjs"),
-		import("./start-C01KA6jA.mjs"),
+		import("./start-CvIQBrRZ.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);
 	return {
